@@ -1,0 +1,37 @@
+{
+  "name": "socialbu-cli",
+  "version": "0.1.0",
+  "description": "CLI for SocialBu - manage your account from the terminal",
+  "main": "dist/src/index.js",
+  "bin": {
+    "socialbu": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "generate": "ts-node scripts/generate.ts",
+    "start": "node dist/src/index.js",
+    "cli": "node dist/src/index.js",
+    "postinstall": "npm run build"
+  },
+  "keywords": ["socialbu", "cli", "social-media"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "commander": "^12.0.0",
+    "prompts": "^2.4.2",
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/prompts": "^2.4.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}
