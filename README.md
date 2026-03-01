@@ -50,17 +50,44 @@ socialbu logout
 
 You can also set `SOCIALBU_API_KEY` in the environment instead of using `login`.
 
+### Using a different API base URL (e.g. local dev)
+
+To hit `http://localhost:8000/api/v1` instead of SocialBu production:
+
+```bash
+# Option 1: config command (saved to config file)
+socialbu config --base-url http://localhost:8000/api/v1
+
+# Option 2: environment variable (overrides config)
+export SOCIALBU_BASE_URL=http://localhost:8000/api/v1
+socialbu post list
+```
+
+View current base URL: `socialbu config`
+
 ## Commands
 
 ### Posts
 
-- **socialbu post list** – List posts (scheduled, draft, published, awaiting_approval). Use `--type draft` or `--type published`, etc.
-- **socialbu post create** – Create or schedule a post. Use `--accounts 1,2`, `--publish-at "2025-04-14 15:30:00"`, `--content "Hello"`, or answer prompts.
-- **socialbu post get &lt;id&gt;** – View post details.
-- **socialbu post update &lt;id&gt;** – Update a post.
-- **socialbu post delete &lt;id&gt;** – Delete a post.
-- **socialbu post publish &lt;id&gt;** – Publish a draft/scheduled post immediately.
-- **socialbu post calendar** – Calendar view of posts in a date range (`--from`, `--to`, `--type`).
+Output is **tabular and human-friendly by default** (vital info only, no raw JSON). Use `--output json` or `SOCIALBU_OUTPUT=json` when you need machine-readable output.
+
+**Interactive create/update:** For post, accounts, teams, and notifications, create and update commands **prompt for missing options** (e.g. which accounts, publish time, name). Use flags to skip prompts, or `--no-interactive` to fail fast when something is missing.
+
+- **socialbu post list** – Table: ID, publish at, content. Filter with `--type draft` or `--type published`.
+- **socialbu post create** – Interactive: choose account(s), publish now or later, optional content. Or use `--accounts`, `--publish-at`, `--content`, or `--data '...'`.
+- **socialbu post get &lt;id&gt;** – Vital fields only (id, publish_at, content, draft, accounts).
+- **socialbu post update &lt;id&gt;** – Interactive: new content, change publish time (now / later / keep). Or `--content`, `--publish-at`, `--data`.
+- **socialbu post delete &lt;id&gt;** – Success message.
+- **socialbu post publish &lt;id&gt;** – Publish now; success message.
+- **socialbu post calendar** – Calendar view by day.
+
+- **socialbu accounts list** – Table: ID, name, platform, username. **accounts get &lt;id&gt;** – Summary. **accounts update &lt;id&gt;** – Interactive: new name. **accounts connect** – Interactive: platform (and redirect URI if needed). **accounts delete &lt;id&gt;** – Success.
+
+- **socialbu teams list** – Table: ID, name. **teams get &lt;id&gt;** – Summary. **teams create** – Interactive: team name. **teams update &lt;id&gt;** – Interactive: new name. **teams delete &lt;id&gt;** – Success.
+
+- **socialbu notifications list** – Table: ID, title, unread, created. **notifications unread** – Same table. **notifications get &lt;id&gt;** – Summary. **mark-read**, **mark-unread**, **mark-all-read** – Success messages.
+
+Media, content, curation, and insights commands show **tabular output when the API returns a list** (items array); otherwise JSON. API errors are shown as short messages and exit code 1.
 
 ### Other resources
 

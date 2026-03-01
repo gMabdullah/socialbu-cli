@@ -1,8 +1,23 @@
 import { Command } from 'commander';
 import * as readline from 'readline';
-import { setApiKey, getConfigPathForDisplay } from '../config';
+import { setApiKey, setBaseUrl, getBaseUrl, getConfigPathForDisplay } from '../config';
 
 export function registerAuthCommands(program: Command): void {
+  program
+    .command('config')
+    .description('View or set config (API key, base URL)')
+    .option('--base-url <url>', 'Set API base URL (e.g. http://localhost:8000/api/v1)')
+    .action((opts: { baseUrl?: string }) => {
+      if (opts.baseUrl !== undefined) {
+        setBaseUrl(opts.baseUrl);
+        console.log('Base URL set to:', opts.baseUrl);
+      } else {
+        console.log('Current base URL:', getBaseUrl());
+        console.log('Config file:', getConfigPathForDisplay());
+        console.log('To set base URL: socialbu config --base-url <url>');
+      }
+    });
+
   program
     .command('login')
     .description('Store your API key (saved to ' + getConfigPathForDisplay() + ')')

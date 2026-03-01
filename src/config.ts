@@ -55,3 +55,9 @@ export function setApiKey(apiKey: string): void {
   config.apiKey = apiKey;
   saveConfig(config);
 }
+
+export function setBaseUrl(baseUrl: string): void {
+  const config = loadConfig();
+  config.baseUrl = baseUrl;
+  saveConfig(config);
+}
